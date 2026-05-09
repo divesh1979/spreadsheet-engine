@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #0f0f11;
+  --surface:   #18181c;
+  --surface2:  #12121a;
+  --border:    #2a2a32;
+  --border2:   #222228;
+  --text:      #d0d0d8;
+  --text-dim:  #555;
+  --accent:    #7c7cf8;
+  --accent-dim:#4a4ab0;
+  --err-circ:  #f87171;
+  --err-circ-bg: #200d0d;
+  --err-err:   #fb923c;
+  --err-err-bg: #1a0f08;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+}
+
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── App shell ── */
+.app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── Title ── */
+.app::before {
+  content: 'formulaSheet';
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+/* ── Toolbar / formula bar ── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.cell-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  min-width: 52px;
+  text-align: center;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.toolbar__divider {
+  width: 1px;
+  height: 22px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.fx-icon {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.formula-bar {
+  flex: 1;
+  min-width: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.formula-bar:focus { border-color: var(--accent); }
+.formula-bar::placeholder { color: #3a3a4a; }
+
+.hist-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 5px 10px;
+  transition: all 0.15s;
+  font-family: 'IBM Plex Mono', monospace;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.hist-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.hist-btn:disabled { opacity: 0.3; cursor: default; }
+
+/* ── Grid wrapper ── */
+.grid-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* ── Table ── */
+.grid {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* ── Headers ── */
+.hdr {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 6px 4px;
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+.hdr--corner { width: 36px; }
+.hdr--row { width: 36px; }
+
+/* ── Cells ── */
+.cell {
+  border: 1px solid var(--border2);
+  height: 34px;
+  padding: 0;
+  cursor: cell;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+  transition: background 0.07s;
+}
+.cell:hover { background: #141418; }
+
+.cell__text {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 34px;
+}
+
+.cell__input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0 8px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #fff;
+}
+
+/* ── Cell states ── */
+.cell--selected {
+  background: #1a1a24 !important;
+  border-color: var(--accent) !important;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  z-index: 2;
+}
+.cell--selected .cell__text { color: #fff; }
+
+.cell--circular {
+  background: var(--err-circ-bg) !important;
+}
+.cell--circular .cell__text { color: var(--err-circ); }
+
+.cell--error {
+  background: var(--err-err-bg) !important;
+}
+.cell--error .cell__text { color: var(--err-err); }
+
+/* ── Legend ── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.legend__item { display: flex; align-items: center; gap: 6px; }
+.legend__dot {
+  width: 8px; height: 8px;
+  border-radius: 2px; flex-shrink: 0;
+}
+.legend__dot--sel  { background: var(--accent); }
+.legend__dot--circ { background: var(--err-circ); }
+.legend__dot--err  { background: var(--err-err); }
+.legend__sep { width: 1px; height: 14px; background: var(--border); }
+.legend__hint { color: #3a3a48; font-size: 11px; }
+
+/* ── Scrollbar styling ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a48; }
